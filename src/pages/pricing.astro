@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const tiers = [
+  {
+    name: 'Starter',
+    price: '₹50,000',
+    priceUsd: '~US$600',
+    per: 'per month',
+    tagline: 'A senior engineer on your side, plus support.',
+    highlight: true,
+    features: [
+      'A senior engineer working directly with your team each month',
+      'Ongoing support & maintenance for your computers, servers and software',
+      'One helpdesk to call, with priority response',
+      'Safe backups, security updates and monitoring',
+      'A monthly review with you on progress and next steps',
+    ],
+    cta: 'Book a free 30-min consult',
+  },
+  {
+    name: 'Growth',
+    price: 'Custom',
+    priceUsd: '',
+    per: 'scaled to you',
+    tagline: 'More engineer-days and more systems as you grow.',
+    highlight: false,
+    features: [
+      'Everything in Starter',
+      'More senior-engineer time each month',
+      'Cover for additional sites, servers and users',
+      'Larger ongoing improvement and upgrade work',
+      'Priority scheduling for your projects',
+    ],
+    cta: 'Talk to us',
+  },
+  {
+    name: 'Projects',
+    price: 'Fixed price',
+    priceUsd: '',
+    per: 'per project',
+    tagline: 'Bigger one-off upgrades, quoted up front.',
+    highlight: false,
+    features: [
+      'Replacing an old desktop program with a modern app',
+      'Moving off costly Oracle / big database migrations',
+      'A new website, portal or custom application',
+      'Cloud migration and remote-working setup',
+      'Fixed scope, fixed price — no open-ended bills',
+    ],
+    cta: 'Get a fixed-price quote',
+  },
+];
+---
+
+<BaseLayout
+  title="Pricing — Simple, Transparent IT Services from ₹50,000 / US$600 a Month"
+  description="Transparent IT pricing from ₹50,000 / about US$600 per month. A senior engineer plus support in the Starter plan; custom Growth plans; and fixed-price projects. India, UAE & worldwide."
+  canonical="/pricing"
+>
+  <Header />
+
+  <!-- Hero -->
+  <section class="py-24 relative overflow-hidden" style="background:#0A0A0A;">
+    <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image:radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px);background-size:28px 28px;"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <h1 class="text-5xl font-bold text-white mb-5" style="font-family:'Rajdhani',sans-serif;">
+        Simple, transparent pricing
+      </h1>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        Start small and scale as you grow. No hidden costs, no open-ended bills — you always know what you're paying and what you get.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tiers -->
+  <section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="grid md:grid-cols-3 gap-6 items-stretch">
+        {tiers.map(t => (
+          <div class={`relative p-8 rounded-2xl border-2 flex flex-col ${t.highlight ? 'shadow-xl' : 'border-gray-100'}`} style={t.highlight ? 'border-color:#DC2626;' : ''}>
+            {t.highlight && (
+              <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-bold text-white" style="background:#DC2626;">Most popular</span>
+            )}
+            <h2 class="text-2xl font-bold mb-1" style="font-family:'Rajdhani',sans-serif;color:#111111;">{t.name}</h2>
+            <p class="text-sm text-gray-500 mb-5">{t.tagline}</p>
+            <div class="mb-6">
+              <span class="text-4xl font-bold text-[#111111]" style="font-family:'Rajdhani',sans-serif;">{t.price}</span>
+              {t.priceUsd && <span class="text-gray-400 text-lg ml-2">/ {t.priceUsd}</span>}
+              <p class="text-sm text-gray-500 mt-1">{t.per}</p>
+            </div>
+            <ul class="space-y-3 flex-1 mb-7">
+              {t.features.map(f => (
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 flex-shrink-0 mt-0.5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span class="text-gray-600 text-sm leading-relaxed">{f}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="/contact" class={`block text-center px-6 py-3 rounded-lg font-semibold transition-all ${t.highlight ? 'text-white hover:opacity-90' : 'border-2 hover:bg-gray-50'}`} style={t.highlight ? 'background:#DC2626;' : 'border-color:#DC2626;color:#DC2626;'}>
+              {t.cta} →
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-center text-sm text-gray-500 mt-10 max-w-2xl mx-auto">
+        Prices are indicative. We'll confirm the exact scope and figure after a free 30-minute consult. Billed in INR or US$ — and we can localise currency (e.g. AED) for clients in the UAE and other regions.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24" style="background:#F5F5F5;">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-5" style="font-family:'Rajdhani',sans-serif;color:#111111;">
+        Let's find the right fit
+      </h2>
+      <p class="text-gray-600 mb-8">
+        Tell us about your systems and we'll recommend the simplest, most cost-effective way forward — with no obligation.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-white hover:opacity-90 transition-all" style="background:#DC2626;">
+          Book a free 30-min consult →
+        </a>
+        <a href="https://wa.me/919945200006" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold border-2 transition-all hover:bg-[#25D366] hover:text-white hover:border-[#25D366]" style="border-color:#25D366;color:#25D366;">
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>

@@ -15,18 +15,27 @@ const {
 
 const siteUrl = 'https://crewtec.in';
 const siteName = 'Crewtec';
-const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | ISO 27001 & Cybersecurity Consulting for Indian Enterprises`;
-const fullCanonical = canonical ? `${siteUrl}${canonical}` : siteUrl;
+// Append the brand only when the page title doesn't already include it (avoids "| Crewtec | Crewtec").
+const fullTitle = title
+  ? (title.includes(siteName) ? title : `${title} | ${siteName}`)
+  : `${siteName} | Complete IT Partner — Hardware to Software`;
+// Normalise canonical to the trailing-slash form Netlify actually serves (non-slash 301s to it),
+// so the canonical always points at the real 200 URL. Root stays "/".
+const canonicalPath = !canonical || canonical === '/'
+  ? '/'
+  : (canonical.endsWith('/') ? canonical : `${canonical}/`);
+const fullCanonical = `${siteUrl}${canonicalPath}`;
 const fullOgImage = `${siteUrl}${ogImage}`;
 
 const schemaOrg = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "ProfessionalService",
   "name": "Crewtec",
-  "description": "ISO 27001 consulting, Virtual CISO, VAPT, and cybersecurity compliance services for Indian enterprises. Bangalore-based ISO 27001 Lead Auditors.",
+  "description": "Crewtec is a complete IT partner — hardware to software. We upgrade old business software, build new web & mobile apps, supply and set up IT hardware, move businesses to the cloud, and provide ongoing IT support (AMC). Serving businesses across India, the UAE and worldwide.",
   "url": "https://crewtec.in",
-  "telephone": "+919986437648",
+  "telephone": "+919945200006",
   "email": "sales@crewtec.in",
+  "priceRange": "From ₹50,000 / ~US$600 per month",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "No. 10/11, Maragondanahalli Tavarekere",
@@ -35,8 +44,21 @@ const schemaOrg = {
     "postalCode": "562130",
     "addressCountry": "IN"
   },
-  "areaServed": "IN",
-  "serviceType": ["ISO 27001 Consulting", "Virtual CISO", "Penetration Testing", "Compliance Consulting", "Cybersecurity Gap Assessment", "Security Awareness Training", "SOC Monitoring", "Incident Response"]
+  "areaServed": [
+    { "@type": "Country", "name": "India" },
+    { "@type": "Country", "name": "United Arab Emirates" },
+    { "@type": "Country", "name": "Saudi Arabia" },
+    { "@type": "Country", "name": "Qatar" },
+    { "@type": "Country", "name": "Kuwait" },
+    { "@type": "Country", "name": "Oman" },
+    { "@type": "Country", "name": "Bahrain" },
+    { "@type": "Country", "name": "Australia" },
+    { "@type": "Country", "name": "New Zealand" },
+    { "@type": "Country", "name": "United States" },
+    { "@type": "Country", "name": "Canada" },
+    { "@type": "Country", "name": "United Kingdom" }
+  ],
+  "serviceType": ["Software Upgrades & Application Modernization", "Custom Software Development", "IT Hardware Supply & Setup", "Cloud Migration & Remote Working", "IT Support & AMC", "Data Migration & Integration"]
 };
 ---
 

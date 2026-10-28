@@ -1,95 +1,246 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { solutions, colorMap } from '../data/solutions.js';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { capabilities } from '../data/capabilities.js';
+import { caseStudies } from '../data/caseStudies.js';
+
+const signs = [
+  { icon: '🐌', text: 'Software that feels slow, clunky, or crashes more than it used to' },
+  { icon: '🧩', text: 'The people who built your systems have left — and no one can safely change them' },
+  { icon: '🏠', text: "Your team can't work properly from home, mobile, or other branches" },
+  { icon: '📋', text: "Old systems can't keep up with new tax, invoicing or data-protection rules" },
+  { icon: '🔀', text: 'You juggle several IT vendors and no one takes real responsibility' },
+  { icon: '💸', text: 'Rising licence costs and surprise IT bills you can\'t predict' },
+];
+
+const steps = [
+  { n: 1, title: 'Review your systems', desc: 'A free 30-minute look at what you run today and where the real problems and risks are.' },
+  { n: 2, title: 'Build & switch over', desc: 'We fix, upgrade or build in stages — keeping your business running, with a fallback plan.' },
+  { n: 3, title: 'Support you long-term', desc: 'One accountable team keeps it all running, under a clear fixed-price contract.' },
+];
+
+const industries = [
+  { icon: '🏥', label: 'Healthcare' },
+  { icon: '🏭', label: 'Manufacturing' },
+  { icon: '🏦', label: 'Banking & Finance' },
+  { icon: '🛒', label: 'Retail & Distribution' },
+  { icon: '🚚', label: 'Logistics' },
+  { icon: '🎓', label: 'Education' },
+  { icon: '💼', label: 'Professional Services' },
+  { icon: '🏗️', label: 'Construction' },
+];
 ---
 
 <BaseLayout
-  title="iValue Technology Partner | Crewtec Bangalore"
-  description="Crewtec is an authorised iValue Technology Partner in Bangalore, supplying cybersecurity and IT infrastructure products from Check Point, CyberArk, SentinelOne, Thales, Splunk and 80+ other global vendors."
+  title="Complete IT Partner — Hardware to Software | Software Upgrades, Support & More"
+  description="Crewtec is your complete IT partner, hardware to software: upgrade old software, build new apps, supply & set up hardware, move to the cloud, and ongoing IT support (AMC). From ₹50,000 / ~US$600 a month. India, UAE & worldwide."
   canonical="/"
 >
-  <!-- ── SIMPLE HEADER ────────────────────────────────────────────────────────── -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <div class="flex items-center gap-2">
-          <img src="/logo-nav.svg" alt="Crewtec" class="h-10 w-auto" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-          <span class="hidden items-center font-bold text-lg text-[#111111]" style="font-family:'Rajdhani',sans-serif;">Crewtec</span>
-        </div>
-        <div class="flex items-center gap-4 text-sm font-medium">
-          <a href="tel:+919986437648" class="hidden sm:inline text-[#111111] hover:text-[#DC2626] transition-colors">+91 99864 37648</a>
-          <a href="mailto:sales@crewtec.in" class="hidden sm:inline text-[#111111] hover:text-[#DC2626] transition-colors">sales@crewtec.in</a>
-          <a href="https://wa.me/919986437648" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white hover:opacity-90 transition-all" style="background:#25D366;">
-            WhatsApp Us
-          </a>
-        </div>
-      </div>
-    </div>
-  </header>
+  <Header />
 
-  <!-- ── HERO ─────────────────────────────────────────────────────────────────── -->
+  <!-- ── HERO (problem-led, for the owner/CEO) ─────────────────────────────── -->
   <section class="relative overflow-hidden" style="background:#0A0A0A;">
     <div class="absolute inset-0 pointer-events-none" style="background-image:radial-gradient(rgba(255,255,255,0.04) 1px,transparent 1px);background-size:28px 28px;"></div>
-    <div class="absolute top-0 right-0 w-2/3 h-full pointer-events-none opacity-20" style="background:radial-gradient(ellipse at 80% 30%,#D97706 0%,transparent 65%);"></div>
+    <div class="absolute top-0 right-0 w-2/3 h-full pointer-events-none opacity-25" style="background:radial-gradient(ellipse at 80% 30%,#DC2626 0%,transparent 65%);"></div>
 
-    <div class="relative z-10 max-w-5xl mx-auto px-6 lg:px-10 py-20 text-center">
-      <div class="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border text-sm font-medium" style="border-color:rgba(217,119,6,0.4);color:#D97706;background:rgba(217,119,6,0.08);">
-        Authorised iValue Technology Partner
+    <div class="relative z-10 max-w-5xl mx-auto px-6 lg:px-10 py-24 text-center">
+      <div class="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border text-sm font-medium" style="border-color:rgba(220,38,38,0.4);color:#F87171;background:rgba(220,38,38,0.08);">
+        Your complete IT partner — hardware to software
       </div>
-      <h1 class="text-4xl sm:text-5xl font-bold leading-tight text-white mb-6" style="font-family:'Rajdhani',sans-serif;">
-        Cybersecurity &amp; IT Infrastructure Products
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6" style="font-family:'Rajdhani',sans-serif;">
+        Is your business running on software that's old, slow, and hard to maintain?
       </h1>
       <p class="text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto mb-10">
-        Crewtec supplies, deploys and supports technology from iValue's vendor ecosystem — 80+ global brands across cybersecurity, infrastructure and data platforms. Browse our product portfolio below, or get in touch to discuss your requirement.
+        We upgrade ageing systems, build new software, supply and set up your hardware, and keep it all running — with senior engineers who work directly with your team. One partner, accountable for everything, so you can get back to running your business.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
-        <a href="tel:+919986437648" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white transition-all hover:opacity-90 shadow-lg" style="background:#D97706;">
-          Call Us →
+        <a href="/contact" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white transition-all hover:opacity-90 shadow-lg" style="background:#DC2626;">
+          Book a free 30-min consult →
         </a>
-        <a href="mailto:sales@crewtec.in" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white border-2 border-white transition-all hover:bg-white hover:text-gray-900">
-          Email Us
+        <a href="/capabilities" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white border-2 border-white transition-all hover:bg-white hover:text-gray-900">
+          See what we do
+        </a>
+      </div>
+      <p class="text-sm text-gray-500 mt-6">Serving businesses across India, the UAE and worldwide · From ₹50,000 / ~US$600 a month</p>
+    </div>
+  </section>
+
+  <!-- ── SIGNS IT'S TIME ───────────────────────────────────────────────────── -->
+  <section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3" style="font-family:'Rajdhani',sans-serif;color:#111111;">
+          Sound familiar?
+        </h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">If any of these are true, it's time to talk. These are the everyday signs your IT is holding your business back.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {signs.map(s => (
+          <div class="flex items-start gap-4 p-6 rounded-2xl border border-gray-100 bg-white hover:shadow-md transition-shadow">
+            <span class="text-2xl flex-shrink-0">{s.icon}</span>
+            <p class="text-gray-700 text-sm leading-relaxed">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHAT WE DO (four equal pillars) ───────────────────────────────────── -->
+  <section class="py-20" style="background:#F5F5F5;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3" style="font-family:'Rajdhani',sans-serif;color:#111111;">
+          One partner, from hardware to software
+        </h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Everything your business needs to run well — under one accountable team.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-6">
+        {capabilities.map(cap => (
+          <a href={`/capabilities/${cap.id}`} class="group p-8 rounded-2xl bg-white border-2 border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0" style={`background:${cap.color}18;`}>{cap.icon}</div>
+              <p class="text-xs font-semibold uppercase tracking-wider" style={`color:${cap.color};`}>{cap.pillar}</p>
+            </div>
+            <h3 class="text-xl font-bold mb-2 leading-snug group-hover:text-[#DC2626] transition-colors" style="font-family:'Rajdhani',sans-serif;color:#111111;">{cap.name}</h3>
+            <p class="text-gray-600 text-sm leading-relaxed flex-1 mb-5">{cap.shortDesc}</p>
+            <span class="text-sm font-semibold" style={`color:${cap.color};`}>Learn more →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW WE WORK ───────────────────────────────────────────────────────── -->
+  <section class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3" style="font-family:'Rajdhani',sans-serif;color:#111111;">How we work</h2>
+        <p class="text-gray-600">Simple, transparent, and built so your business keeps running throughout.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        {steps.map(s => (
+          <div class="p-7 rounded-2xl border border-gray-100 text-center">
+            <div class="w-12 h-12 mx-auto rounded-xl flex items-center justify-center font-black text-xl text-white mb-4" style="background:#DC2626;font-family:'Rajdhani',sans-serif;">{s.n}</div>
+            <h3 class="text-lg font-bold mb-2" style="font-family:'Rajdhani',sans-serif;color:#111111;">{s.title}</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CUSTOM-FIT TEASER ─────────────────────────────────────────────────── -->
+  <section class="py-20" style="background:#F5F5F5;">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider mb-3 text-[#DC2626]">The era of custom-fit software</p>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-4 leading-tight" style="font-family:'Rajdhani',sans-serif;color:#111111;">
+            Buy what's standard.<br />Build what makes you different.
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            Every business runs differently — so one ready-made ERP or CRM can't fit them all. You either bend your business to the software, or pay for endless customization. We help you keep the standard tools that work and build custom-fit software for the parts that make your business yours. Already have an ERP? We build around it, not rip it out.
+          </p>
+          <a href="/custom-software" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90" style="background:#DC2626;">
+            Why custom-fit →
+          </a>
+        </div>
+        <div class="rounded-2xl border border-gray-200 overflow-hidden bg-white">
+          <div class="grid grid-cols-2">
+            <div class="p-3 text-center text-xs font-bold text-gray-500 uppercase tracking-wider" style="background:#F5F5F5;">Off-the-shelf</div>
+            <div class="p-3 text-center text-xs font-bold text-white uppercase tracking-wider" style="background:#DC2626;">Custom-fit</div>
+          </div>
+          {[
+            ['You fit the software', 'It fits you'],
+            ['Pay per seat, forever', 'You own it'],
+            ['Features you never use', 'Only what you need'],
+            ['Your data in their silo', 'Your data, your control'],
+          ].map(([a,b], i) => (
+            <div class={`grid grid-cols-2 ${i % 2 ? '' : 'bg-gray-50/60'}`}>
+              <div class="p-3 text-xs text-gray-500 flex items-start gap-1.5 border-t border-gray-100"><span>✕</span>{a}</div>
+              <div class="p-3 text-xs text-gray-800 flex items-start gap-1.5 border-t border-gray-100"><span class="text-[#16A34A]">✓</span>{b}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING BAND ──────────────────────────────────────────────────────── -->
+  <section class="py-20" style="background:#0A0A0A;">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-3" style="color:#F87171;">Transparent pricing</p>
+      <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4" style="font-family:'Rajdhani',sans-serif;">
+        From ₹50,000 <span class="text-gray-500 text-3xl">/ ~US$600</span> a month
+      </h2>
+      <p class="text-gray-300 max-w-2xl mx-auto mb-8">
+        A senior engineer working with your team, plus ongoing support — fixed-price and predictable. Scale up as you grow, and larger upgrades are quoted as fixed-price projects. No hidden costs.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/pricing" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white transition-all hover:opacity-90 shadow-lg" style="background:#DC2626;">
+          See pricing →
+        </a>
+        <a href="/contact" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white border-2 border-white transition-all hover:bg-white hover:text-gray-900">
+          Book a free consult
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ── PRODUCT CATEGORIES ───────────────────────────────────────────────────── -->
+  <!-- ── PROOF / CASE STUDIES ──────────────────────────────────────────────── -->
   <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {solutions.map(sol => {
-          const c = colorMap[sol.color] || colorMap.blue;
-          return (
-            <div class="p-6 rounded-2xl border-2" style={`border-color:${c.border};background:${c.bg}20;`}>
-              <div class="flex items-center gap-3 mb-3">
-                <span class="text-2xl">{sol.icon}</span>
-                <h2 class="text-lg font-bold" style={`font-family:'Rajdhani',sans-serif;color:${c.text};`}>{sol.name}</h2>
-              </div>
-              <p class="text-sm text-gray-600 leading-relaxed mb-4">{sol.shortDesc}</p>
-              <div class="flex flex-wrap gap-2">
-                {sol.brands.map(b => (
-                  <span class="px-3 py-1 rounded-full text-xs font-medium bg-white border border-gray-200 text-gray-700">{b.name}</span>
-                ))}
-              </div>
-            </div>
-          );
-        })}
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3" style="font-family:'Rajdhani',sans-serif;color:#111111;">
+          Businesses we've helped
+        </h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Real results across industries. Industry-relevant references available on request.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {caseStudies.map(cs => (
+          <div class="p-6 rounded-2xl border border-gray-100 bg-white flex flex-col">
+            <span class="text-3xl mb-3">{cs.icon}</span>
+            <p class="text-xs font-semibold uppercase tracking-wider mb-1 text-[#DC2626]">{cs.industry}</p>
+            <p class="text-sm font-bold text-[#111111] mb-3">{cs.client}</p>
+            <p class="text-sm text-gray-600 leading-relaxed">{cs.result}</p>
+          </div>
+        ))}
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-12">
+        {['Est. 2021', 'In-house senior engineers', 'Fixed-price & transparent', 'ISO 27001-certified for data-safe delivery', 'India + UAE + worldwide'].map(tag => (
+          <span class="text-xs px-4 py-2 rounded-full border border-gray-200 text-gray-500 font-medium">{tag}</span>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- ── CTA ──────────────────────────────────────────────────────────────────── -->
-  <section class="py-20" style="background:#F5F5F5;">
+  <!-- ── INDUSTRIES STRIP ──────────────────────────────────────────────────── -->
+  <section class="py-16" style="background:#F5F5F5;">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-2xl font-bold mb-8" style="font-family:'Rajdhani',sans-serif;color:#111111;">Trusted across industries</h2>
+      <div class="flex flex-wrap justify-center gap-4">
+        {industries.map(i => (
+          <div class="flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-gray-100 text-sm font-medium text-gray-700">
+            <span>{i.icon}</span>{i.label}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL CTA ─────────────────────────────────────────────────────────── -->
+  <section class="py-24 bg-white">
     <div class="max-w-3xl mx-auto px-6 text-center">
-      <h2 class="text-3xl font-bold mb-4" style="font-family:'Rajdhani',sans-serif;color:#111111;">
-        Need one of these products deployed?
+      <h2 class="text-4xl font-bold mb-4" style="font-family:'Rajdhani',sans-serif;color:#111111;">
+        Let's fix the IT that's slowing you down
       </h2>
       <p class="text-gray-600 mb-8">
-        Get in touch and we'll help you find and deploy the right technology from our iValue portfolio.
+        Book a free 30-minute consult. We'll understand your systems and give you an honest, no-obligation recommendation.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
-        <a href="tel:+919986437648" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white transition-all hover:opacity-90 shadow-lg" style="background:#DC2626;">
-          📞 +91 99864 37648
+        <a href="tel:+919945200006" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white transition-all hover:opacity-90 shadow-lg" style="background:#DC2626;">
+          📞 +91 99452 00006
         </a>
         <a href="mailto:sales@crewtec.in" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold border-2 transition-all hover:bg-[#DC2626] hover:text-white hover:border-[#DC2626]" style="border-color:#DC2626;color:#DC2626;">
           ✉ sales@crewtec.in
@@ -98,14 +249,5 @@ import { solutions, colorMap } from '../data/solutions.js';
     </div>
   </section>
 
-  <!-- ── SIMPLE FOOTER ────────────────────────────────────────────────────────── -->
-  <footer class="bg-[#0A0A0A] text-white">
-    <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <img src="/logo.svg" alt="Crewtec" class="h-8 w-auto" />
-        <span class="text-sm text-white/50">No. 10/11, Maragondanahalli Tavarekere, Bangalore – 562130</span>
-      </div>
-      <p class="text-sm text-white/40">&copy; {new Date().getFullYear()} Crewtec. All rights reserved.</p>
-    </div>
-  </footer>
+  <Footer />
 </BaseLayout>

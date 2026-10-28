@@ -20,7 +20,18 @@ const relevantSols = relevantSolIds
   .map(id => solutions.find(s => s.id === id))
   .filter(Boolean)
   .slice(0, 4);
+
+const faqSchema = svc.faqs && svc.faqs.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": svc.faqs.map(f => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+  }))
+} : null;
 ---
+{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
 <BaseLayout title={svc.metaTitle} description={svc.metaDesc} canonical={`/services/${svc.id}`}>
   <Header />
@@ -60,7 +71,7 @@ const relevantSols = relevantSolIds
             <a href="/contact" class="inline-flex items-center gap-2 px-7 py-4 rounded-lg font-semibold text-white hover:opacity-90 transition-all hover:-translate-y-0.5 shadow-lg" style={`background:${color};`}>
               Book Free Consultation →
             </a>
-            <a href="https://wa.me/919986437648" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-4 rounded-lg font-semibold text-white border-2 border-white hover:bg-white hover:text-gray-900 transition-all duration-200">
+            <a href="https://wa.me/919945200006" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-4 rounded-lg font-semibold text-white border-2 border-white hover:bg-white hover:text-gray-900 transition-all duration-200">
               WhatsApp Us
             </a>
           </div>
@@ -226,7 +237,7 @@ const relevantSols = relevantSolIds
         <a href="/contact" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-white hover:opacity-90 transition-all" style={`background:${color};`}>
           Book Free Consultation →
         </a>
-        <a href="https://wa.me/919986437648" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-white border-2 border-white hover:bg-white hover:text-gray-900 transition-all duration-200">
+        <a href="https://wa.me/919945200006" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-white border-2 border-white hover:bg-white hover:text-gray-900 transition-all duration-200">
           WhatsApp Us
         </a>
       </div>

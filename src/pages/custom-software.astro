@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const compare = [
+  { off: 'You change how you work to fit the software', fit: 'The software fits how you already work' },
+  { off: 'Per-user licence fees, forever — and rising', fit: 'You own it — one predictable, transparent cost' },
+  { off: 'Pay for 100 features, use 20', fit: 'Only what your business actually needs' },
+  { off: 'The one feature you need is "on the roadmap"', fit: 'Built for you — now' },
+  { off: 'Your data sits in the vendor\'s silo', fit: 'Your data stays yours, under your control' },
+  { off: 'Generic software = no competitive edge', fit: 'Your process becomes your advantage' },
+];
+
+const examples = [
+  { icon: '🏭', title: 'Manufacturers', text: 'Costing that depends on scrap rates and job-work vendors — the exact logic no standard ERP models.' },
+  { icon: '🚚', title: 'Distributors', text: 'Your own credit rules and dealer-wise discount and scheme structures that packages force into a box.' },
+  { icon: '🏥', title: 'Hospitals', text: 'A billing flow that ties OPD, pharmacy, lab and insurance together the way your facility actually runs.' },
+  { icon: '📊', title: 'Trading firms', text: 'A business run on WhatsApp and Excel that just needs that workflow made fast, reliable and shared.' },
+];
+
+const faqs = [
+  { q: 'We already run an ERP or CRM — do we have to rip it out?', a: 'No. In most cases we keep what works and build custom-fit software around it — filling the gaps, automating the manual parts, and connecting everything so data flows automatically. We only suggest replacing a system when it is genuinely holding your business back, and even then we move in safe stages.' },
+  { q: 'Isn\'t custom software risky and expensive?', a: 'It used to be — building was slow and costly, so buying a package was the safe default. Modern, AI-assisted engineering has changed that: custom-fit software is now far faster and cheaper to build. We work fixed-price and in stages you can see, you own the result, and there are no per-seat fees for life.' },
+  { q: 'When is off-the-shelf actually the right choice?', a: 'For commodity needs — accounting, payroll, email — standard tools are cheaper and perfectly good. The smart approach is to buy what is standard and build only the parts that are unique to your business. We help you decide which is which, honestly.' },
+  { q: 'What happens if we want to change it later?', a: 'Because you own the code and the documentation, you can change it whenever your business changes — with us or with anyone else. No waiting for a vendor roadmap, no lock-in.' },
+  { q: 'How do we start?', a: 'With a free 30-minute consult. We learn how your business actually works, show you where custom-fit will pay off and where it won\'t, and give you a clear, fixed-price plan. No obligation.' },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<BaseLayout
+  title="Custom-Fit Software | Build What Makes Your Business Different"
+  description="Every business is unique, so one ERP or CRM can't fit all. Buy what's standard, build custom-fit software for what makes you different — faster and more affordable than ever. India, UAE & worldwide."
+  canonical="/custom-software"
+>
+  <Header />
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-24 pb-20" style="background:#0A0A0A;">
+    <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image:radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px);background-size:28px 28px;"></div>
+    <div class="absolute top-0 right-0 w-1/2 h-full pointer-events-none" style="background:radial-gradient(ellipse at 80% 20%,#DC262630 0%,transparent 60%);"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <span class="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-6" style="background:rgba(220,38,38,0.12);color:#F87171;">
+        Custom-fit software
+      </span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight" style="font-family:'Rajdhani',sans-serif;">
+        Buy what's standard.<br />Build what makes you different.
+      </h1>
+      <p class="text-lg text-gray-300 max-w-2xl mx-auto mb-10">
+        Every business runs differently — so one ready-made ERP or CRM can't fit them all. We help you keep the standard tools that work, and build custom-fit software for the parts that make your business yours.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white transition-all hover:opacity-90 shadow-lg" style="background:#DC2626;">
+          Book a free 30-min consult →
+        </a>
+        <a href="/capabilities/software-upgrades" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white border-2 border-white transition-all hover:bg-white hover:text-gray-900">
+          How we build software
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The problem -->
+  <section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-5" style="font-family:'Rajdhani',sans-serif;color:#111111;">
+        One ERP can't fit every business
+      </h2>
+      <p class="text-gray-600 leading-relaxed mb-4">
+        A packaged ERP or CRM assumes every company works the same way. So you get two bad choices: <strong>bend your business to fit the software</strong> — retrain staff, drop the way you actually work, lose the edge that made you different — or <strong>pay for endless customization</strong> that's expensive, fragile, and breaks every time the vendor pushes an update.
+      </p>
+      <p class="text-gray-600 leading-relaxed">
+        Off-the-shelf handles maybe 70% of what you do. The remaining 30% — usually the part that actually makes you money — becomes a painful workaround or a six-figure bill.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tangible examples -->
+  <section class="py-16" style="background:#F5F5F5;">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-3" style="font-family:'Rajdhani',sans-serif;color:#111111;">The part no package gets right</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">The specifics that make your business work are exactly what generic software can't handle:</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {examples.map(e => (
+          <div class="p-6 rounded-2xl bg-white border border-gray-100">
+            <span class="text-3xl">{e.icon}</span>
+            <h3 class="font-bold text-[#111111] mt-3 mb-2" style="font-family:'Rajdhani',sans-serif;">{e.title}</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">{e.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison table -->
+  <section class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3" style="font-family:'Rajdhani',sans-serif;color:#111111;">Off-the-shelf vs custom-fit</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <div class="min-w-[560px] rounded-2xl border border-gray-200 overflow-hidden">
+          <div class="grid grid-cols-2">
+            <div class="p-4 font-bold text-center text-gray-500" style="background:#F5F5F5;font-family:'Rajdhani',sans-serif;">Ready-made ERP / CRM</div>
+            <div class="p-4 font-bold text-center text-white" style="background:#DC2626;font-family:'Rajdhani',sans-serif;">Custom-fit software</div>
+          </div>
+          {compare.map((r, i) => (
+            <div class={`grid grid-cols-2 ${i % 2 ? 'bg-white' : 'bg-gray-50/60'}`}>
+              <div class="p-4 text-sm text-gray-500 flex items-start gap-2 border-t border-gray-100">
+                <span class="text-gray-400 mt-0.5">✕</span><span>{r.off}</span>
+              </div>
+              <div class="p-4 text-sm text-gray-800 flex items-start gap-2 border-t border-gray-100">
+                <svg class="w-4 h-4 flex-shrink-0 mt-0.5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span>{r.fit}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why now (AI) -->
+  <section class="py-20" style="background:#0A0A0A;">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-3" style="color:#F87171;">Why now</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-5" style="font-family:'Rajdhani',sans-serif;">
+        Custom used to be slow and expensive. Not anymore.
+      </h2>
+      <p class="text-gray-300 leading-relaxed max-w-2xl mx-auto">
+        For years, buying a package was the safe default because building your own software took a big team, a year, and a big budget. Modern, AI-assisted engineering has changed that — our senior engineers now build custom-fit software far faster and more affordably than before. That's what makes this the era of custom-fit: you get software built around your business, at a price that finally makes sense.
+      </p>
+    </div>
+  </section>
+
+  <!-- Honest: buy vs build -->
+  <section class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3" style="font-family:'Rajdhani',sans-serif;color:#111111;">We'll tell you what to buy — and what to build</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Custom isn't always the answer. The smart play is a mix, and we help you get it right.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-7 rounded-2xl border-2 border-gray-100">
+          <h3 class="text-xl font-bold mb-3" style="font-family:'Rajdhani',sans-serif;color:#111111;">🛒 Buy what's standard</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">For commodity needs — accounting, payroll, email, basic office tools — proven off-the-shelf products are cheaper and perfectly good. No reason to reinvent them.</p>
+        </div>
+        <div class="p-7 rounded-2xl border-2" style="border-color:#DC2626;">
+          <h3 class="text-xl font-bold mb-3" style="font-family:'Rajdhani',sans-serif;color:#DC2626;">🛠️ Build what's different</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">For the processes that are unique to you or give you an edge, we build custom-fit software — and connect it to your standard tools so everything works as one.</p>
+        </div>
+      </div>
+      <div class="mt-8 p-6 rounded-2xl text-center" style="background:#F5F5F5;">
+        <p class="text-gray-700"><strong>Already have an ERP or CRM?</strong> You usually don't need to rip it out. We build around it, fill the gaps, and integrate — keeping what works and fixing what doesn't.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="py-24" style="background:#F5F5F5;">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold mb-3" style="font-family:'Rajdhani',sans-serif;color:#111111;">Common questions</h2>
+      </div>
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <div class="border border-gray-200 rounded-2xl overflow-hidden bg-white">
+            <button class="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-gray-50 transition-colors faq-btn" aria-expanded="false">
+              <span class="text-sm font-semibold text-[#111111] pr-4">{faq.q}</span>
+              <svg class="w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-200 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="hidden px-6 pb-5 faq-panel">
+              <p class="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 relative overflow-hidden" style="background:#0A0A0A;">
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold text-white mb-5" style="font-family:'Rajdhani',sans-serif;">
+        Software that fits your business
+      </h2>
+      <p class="text-gray-300 mb-8">
+        Book a free 30-minute consult. We'll learn how you actually work, show you where custom-fit pays off, and give you a clear, fixed-price plan — no obligation. From ₹50,000 / about US$600 per month.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-white hover:opacity-90 transition-all" style="background:#DC2626;">
+          Book a free 30-min consult →
+        </a>
+        <a href="https://wa.me/919945200006" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-white border-2 border-white hover:bg-white hover:text-gray-900 transition-all duration-200">
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      const panel = btn.nextElementSibling;
+      const icon  = btn.querySelector('.faq-icon');
+      panel?.classList.toggle('hidden', isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      icon?.classList.toggle('rotate-180', !isOpen);
+    });
+  });
+</script>
