@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Terms of Service | Crewtec"
+  description="Terms of use for crewtec.in and Crewtec's internal tools."
+  canonical="/terms"
+>
+  <Header />
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-6 text-gray-800 leading-relaxed">
+      <h1 class="text-4xl font-bold mb-2" style="font-family:'Rajdhani',sans-serif;">Terms of Service</h1>
+      <p class="text-sm text-gray-500 mb-10">Last updated: 10 December 2026</p>
+      <p class="mb-4">These terms apply to crewtec.in and to internal tools operated by CrewTec Infosol Private Limited ("Crewtec"), including the "Digital Brain" application.</p>
+      <h2 class="text-2xl font-semibold mt-8 mb-3">Use of the website</h2>
+      <p class="mb-4">Content on this site is for general information about our services. Quotes and proposals become binding only when confirmed in writing.</p>
+      <h2 class="text-2xl font-semibold mt-8 mb-3">Digital Brain</h2>
+      <p class="mb-4">Digital Brain is an internal tool used only by authorised Crewtec users on their own Google accounts. Access is granted by each user through Google's consent screen and can be revoked at any time. Data handling is described in our <a class="text-red-600 underline" href="/privacy">Privacy Policy</a>.</p>
+      <h2 class="text-2xl font-semibold mt-8 mb-3">Liability</h2>
+      <p class="mb-4">Services are provided as agreed in each contract. To the extent permitted by law, Crewtec is not liable for indirect or consequential losses arising from use of this website.</p>
+      <h2 class="text-2xl font-semibold mt-8 mb-3">Governing law</h2>
+      <p class="mb-4">These terms are governed by the laws of India, with courts in Bangalore having jurisdiction.</p>
+      <h2 class="text-2xl font-semibold mt-8 mb-3">Contact</h2>
+      <p><a class="text-red-600 underline" href="mailto:sales@crewtec.in">sales@crewtec.in</a></p>
+    </div>
+  </section>
+  <Footer />
+</BaseLayout>

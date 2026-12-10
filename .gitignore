@@ -22,3 +22,9 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# local only
+.claude/
+.git.broken/
+*.docx
+SEO-CHECKLIST.md

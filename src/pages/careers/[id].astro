@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { jobs, jobsMeta } from '../../data/jobs.js';
+
+export function getStaticPaths() {
+  return jobs.map(job => ({ params: { id: job.id }, props: { job } }));
+}
+
+const { job } = Astro.props;
+const others = jobs.filter(j => j.id !== job.id && j.open).slice(0, 3);
+const applyHref = 'mailto:sales@crewtec.in?subject=' + encodeURIComponent('Application: ' + job.title);
+
+// Build a rich HTML description for the JobPosting schema (Google for Jobs wants detail).
+const liList = (arr) => '<ul>' + arr.map(r => '<li>' + r + '</li>').join('') + '</ul>';
+let descHtml =
+  '<p>' + job.summary + '</p>' +
+  '<p><strong>What you will do:</strong></p>' + liList(job.responsibilities) +
+  '<p><strong>What we are looking for:</strong></p>' + liList(job.requirements);
+if (job.niceToHave && job.niceToHave.length) {
+  descHtml += '<p><strong>Nice to have:</strong></p>' + liList(job.niceToHave);
+}
+
+const jobSchema = {
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "title": job.title,
+  "description": descHtml,
+  "datePosted": jobsMeta.datePosted,
+  "validThrough": jobsMeta.validThrough,
+  "employmentType": job.employmentType,
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": "Crewtec",
+    "sameAs": "https://crewtec.in",
+    "logo": "https://crewtec.in/logo.png"
+  },
+  "jobLocation": {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "No. 10/11, Maragondanahalli Tavarekere",
+      "addressLocality": "Bangalore",
+      "addressRegion": "Karnataka",
+      "postalCode": "562130",
+      "addressCountry": "IN"
+    }
+  },
+  "directApply": false,
+};
+if (job.remote) {
+  jobSchema.jobLocationType = "TELECOMMUTE";
+  jobSchema.applicantLocationRequirements = { "@type": "Country", "name": "India" };
+}
+---
+<script type="application/ld+json" set:html={JSON.stringify(jobSchema)} />
+
+<BaseLayout
+  title={`${job.title} | Careers at Crewtec`}
+  description={`${job.summary} ${job.locationLabel}. Apply to join Crewtec.`}
+  canonical={`/careers/${job.id}`}
+>
+  <Header />
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-24 pb-16" style="background:#0A0A0A;">
+    <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image:radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px);background-size:28px 28px;"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-6 text-sm">
+        <a href="/careers" class="text-gray-400 hover:text-white transition-colors">Careers</a>
+        <span class="text-gray-600">/</span>
+        <span class="text-white">{job.department}</span>
+      </div>
+      <div class="flex items-start gap-4 mb-5">
+        <span class="text-4xl">{job.icon}</span>
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-white leading-tight" style="font-family:'Rajdhani',sans-serif;">{job.title}</h1>
+          <p class="text-gray-400 mt-1">{job.department} · {job.locationLabel}</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <span class="text-xs px-3 py-1.5 rounded-full border border-white/20 text-white/70">Full-time</span>
+        <span class="text-xs px-3 py-1.5 rounded-full border border-white/20 text-white/70">{job.remote ? 'Hybrid / Remote' : 'On-site + Remote'}</span>
+        <span class="text-xs px-3 py-1.5 rounded-full border border-white/20 text-white/70">In-house senior team</span>
+      </div>
+      <a href={applyHref} class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-white hover:opacity-90 transition-all shadow-lg" style="background:#DC2626;">
+        Apply for this role →
+      </a>
+    </div>
+  </section>
+
+  <!-- Body -->
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-6">
+      <p class="text-lg text-gray-700 leading-relaxed mb-10">{job.summary}</p>
+
+      <h2 class="text-2xl font-bold mb-4" style="font-family:'Rajdhani',sans-serif;color:#111111;">What you'll do</h2>
+      <ul class="space-y-3 mb-10">
+        {job.responsibilities.map(r => (
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 flex-shrink-0 mt-0.5 text-[#DC2626]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span class="text-gray-700 leading-relaxed">{r}</span>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="text-2xl font-bold mb-4" style="font-family:'Rajdhani',sans-serif;color:#111111;">What we're looking for</h2>
+      <ul class="space-y-3 mb-10">
+        {job.requirements.map(r => (
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 flex-shrink-0 mt-0.5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span class="text-gray-700 leading-relaxed">{r}</span>
+          </li>
+        ))}
+      </ul>
+
+      {job.niceToHave && job.niceToHave.length > 0 && (
+        <>
+          <h2 class="text-2xl font-bold mb-4" style="font-family:'Rajdhani',sans-serif;color:#111111;">Nice to have</h2>
+          <ul class="space-y-3 mb-10">
+            {job.niceToHave.map(r => (
+              <li class="flex items-start gap-3">
+                <span class="text-gray-400 mt-0.5">+</span>
+                <span class="text-gray-700 leading-relaxed">{r}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <div class="p-7 rounded-2xl" style="background:#F5F5F5;">
+        <h3 class="text-xl font-bold mb-2" style="font-family:'Rajdhani',sans-serif;color:#111111;">How to apply</h3>
+        <p class="text-gray-600 mb-5">Email your CV and a short note on why this role suits you. We read every application and reply.</p>
+        <div class="flex flex-wrap gap-4">
+          <a href={applyHref} class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-white hover:opacity-90 transition-all" style="background:#DC2626;">
+            ✉ Apply — sales@crewtec.in
+          </a>
+          <a href="https://wa.me/919945200006" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold border-2 transition-all hover:bg-[#25D366] hover:text-white hover:border-[#25D366]" style="border-color:#25D366;color:#25D366;">
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other roles -->
+  {others.length > 0 && (
+    <section class="py-16" style="background:#F5F5F5;">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-2xl font-bold mb-6" style="font-family:'Rajdhani',sans-serif;color:#111111;">Other open roles</h2>
+        <div class="space-y-3">
+          {others.map(o => (
+            <a href={`/careers/${o.id}`} class="group flex items-center gap-4 p-5 rounded-2xl bg-white border border-gray-100 hover:shadow-md transition-all">
+              <span class="text-2xl">{o.icon}</span>
+              <div class="flex-1">
+                <h3 class="font-bold text-[#111111] group-hover:text-[#DC2626] transition-colors" style="font-family:'Rajdhani',sans-serif;">{o.title}</h3>
+                <p class="text-sm text-gray-500">{o.department} · {o.locationLabel}</p>
+              </div>
+              <span class="text-sm font-semibold text-[#DC2626]">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,153 @@
+// Open roles. EDIT ME: add/remove roles, update dates, set `open: false` to hide a role
+// (it stays as a page but drops off the listing). Each role renders a JobPosting schema
+// so it is eligible for Google for Jobs — keep datePosted/validThrough current.
+
+export const jobsMeta = {
+  datePosted: '2026-10-29',
+  validThrough: '2027-01-31',
+};
+
+export const jobs = [
+  {
+    id: 'senior-full-stack-engineer',
+    title: 'Senior Full-Stack Engineer',
+    department: 'Engineering',
+    icon: '💻',
+    employmentType: 'FULL_TIME',
+    locationLabel: 'Bangalore, India · Hybrid / Remote',
+    remote: true,
+    open: true,
+    summary: 'Build and modernise business software end-to-end — working directly with clients to turn old, slow systems into modern web and mobile apps.',
+    responsibilities: [
+      'Design and build web and mobile applications across the full stack',
+      'Work directly with clients to understand how their business actually works',
+      'Modernise legacy systems (desktop apps, old databases, dated websites) into modern software',
+      'Own features from idea to production, with clean, documented, maintainable code',
+      'Mentor junior engineers and keep our quality bar high',
+    ],
+    requirements: [
+      '5+ years building production software across front-end and back-end',
+      'Strong in at least one modern stack (e.g. .NET, Java, or JavaScript/TypeScript with React/Node)',
+      'Solid with relational databases (SQL Server, PostgreSQL, Oracle, or MySQL)',
+      'Comfortable talking to non-technical business users and translating needs into software',
+      'Good communication in English; pragmatic, ownership-driven mindset',
+    ],
+    niceToHave: [
+      'Experience migrating legacy apps (VB, MS Access, FoxPro, Oracle Forms)',
+      'Cloud experience (Azure, AWS or GCP)',
+    ],
+  },
+  {
+    id: 'software-modernization-engineer',
+    title: 'Software Modernization Engineer',
+    department: 'Engineering',
+    icon: '🔧',
+    employmentType: 'FULL_TIME',
+    locationLabel: 'Bangalore, India · Hybrid / Remote',
+    remote: true,
+    open: true,
+    summary: 'Specialise in rescuing and rebuilding ageing business systems — Oracle, Visual Basic, MS Access and legacy databases — into modern, maintainable software.',
+    responsibilities: [
+      'Analyse old business applications and map the logic that must be preserved',
+      'Plan and execute safe data migrations with parallel-run and rollback',
+      'Rebuild legacy desktop and database apps as modern web applications',
+      'Integrate systems (accounting, GST, Tally, payments) via APIs',
+    ],
+    requirements: [
+      '4+ years in software development, with real exposure to legacy systems',
+      'Hands-on with at least one of: Oracle (incl. Forms/PL-SQL), VB/VB.NET, MS Access, or similar',
+      'Strong database skills and careful, methodical approach to data migration',
+      'Able to work on-site with clients when needed',
+    ],
+    niceToHave: [
+      'Oracle → PostgreSQL migration experience',
+      'Modern web framework experience for the rebuild side',
+    ],
+  },
+  {
+    id: 'it-support-engineer',
+    title: 'IT Support Engineer (AMC)',
+    department: 'IT Support',
+    icon: '🛟',
+    employmentType: 'FULL_TIME',
+    locationLabel: 'Bangalore, India · On-site + Remote',
+    remote: false,
+    open: true,
+    summary: 'Keep our clients’ IT running — hardware, networks, servers and software — as the friendly, reliable face of our support desk.',
+    responsibilities: [
+      'Respond to client support requests within agreed SLAs',
+      'Maintain desktops, servers, networking and Wi-Fi across client sites',
+      'Handle backups, updates and basic security hygiene proactively',
+      'Set up new hardware and onboard new client staff',
+      'Keep clear records and escalate cleanly when needed',
+    ],
+    requirements: [
+      '2+ years in IT support / desktop & network administration',
+      'Good knowledge of Windows, networking basics, and common business software',
+      'Calm, service-minded, and great with non-technical users',
+      'Based in or willing to work on-site around Bangalore',
+    ],
+    niceToHave: [
+      'Experience with AMC / managed-services environments',
+      'Exposure to Microsoft 365 / Google Workspace administration',
+    ],
+  },
+  {
+    id: 'business-development-manager',
+    title: 'Business Development Manager',
+    department: 'Sales',
+    icon: '📈',
+    employmentType: 'FULL_TIME',
+    locationLabel: 'Bangalore, India / UAE · Hybrid',
+    remote: true,
+    open: true,
+    summary: 'Help businesses discover a better way to run their IT. Build relationships, understand real problems, and connect decision-makers with our team.',
+    responsibilities: [
+      'Identify and reach out to businesses that need IT modernisation or support',
+      'Understand a prospect’s problems and position the right Crewtec solution',
+      'Run discovery calls and coordinate free consults with our engineers',
+      'Build long-term relationships across India, the UAE and beyond',
+    ],
+    requirements: [
+      '3+ years in B2B sales or business development, ideally IT/software services',
+      'Confident talking to owners and CXOs in plain, honest business language',
+      'Self-starter who can build a pipeline and follow through',
+      'Excellent communication in English',
+    ],
+    niceToHave: [
+      'Network in India or the UAE / Gulf region',
+      'Understanding of ERP/CRM and custom software buying decisions',
+    ],
+  },
+  {
+    id: 'it-system-administrator',
+    title: 'IT System Administrator — GTW Tools',
+    department: 'IT Infrastructure',
+    icon: '🖥️',
+    employmentType: 'FULL_TIME',
+    locationLabel: 'Bangalore, India · On-site',
+    remote: false,
+    open: true,
+    summary: 'Keep the systems running at GTW Tools — administering Linux servers across the infrastructure and supporting Windows desktops for the team.',
+    responsibilities: [
+      'Administer, patch and monitor Linux servers across the infrastructure (web, application, file and database servers)',
+      'Set up, manage and support Windows client machines for end users',
+      'Handle user accounts, access and permissions (including Active Directory where used)',
+      'Run and verify backups, and keep disaster recovery ready',
+      'Maintain the network, firewall and day-to-day security hygiene (updates, access control)',
+      'Troubleshoot hardware, OS and network issues quickly to keep downtime low',
+    ],
+    requirements: [
+      '3+ years as a system / IT administrator in a mixed Linux + Windows environment',
+      'Solid Linux server administration (e.g. Ubuntu / RHEL / CentOS) — install, configure, secure, monitor',
+      'Windows client administration and confident day-to-day end-user support',
+      'Good networking knowledge (DNS, DHCP, VPN, firewalls) and shell scripting',
+      'Methodical, reliable and security-minded, able to work on-site',
+    ],
+    niceToHave: [
+      'Virtualisation / containers (VMware, Proxmox, Docker)',
+      'Automation with Ansible or scripting (Bash / Python)',
+      'Cloud (AWS / Azure / GCP) and Microsoft 365 administration',
+    ],
+  },
+];

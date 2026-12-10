@@ -3,6 +3,7 @@ import { cyberServices } from '../data/cyberServices.js';
 import { industries } from '../data/industries.js';
 import { solutions } from '../data/solutions.js';
 import { capabilities } from '../data/capabilities.js';
+import { jobs } from '../data/jobs.js';
 import { getCollection } from 'astro:content';
 
 const SITE = 'https://crewtec.in';
@@ -28,6 +29,7 @@ export const GET: APIRoute = async () => {
     url('/capabilities', '0.9', 'weekly'),
     url('/custom-software', '0.8', 'monthly'),
     url('/pricing', '0.8', 'monthly'),
+    url('/careers', '0.7', 'weekly'),
     url('/industries', '0.8', 'monthly'),
     url('/about', '0.7', 'monthly'),
     url('/contact', '0.8', 'monthly'),
@@ -39,6 +41,10 @@ export const GET: APIRoute = async () => {
 
   const capabilityPages = capabilities.map((c: any) =>
     url(`/capabilities/${c.id}`, '0.9', 'monthly')
+  );
+
+  const jobPages = jobs.filter((j: any) => j.open).map((j: any) =>
+    url(`/careers/${j.id}`, '0.7', 'weekly')
   );
 
   const servicePages = cyberServices.map((s: any) =>
@@ -59,7 +65,7 @@ export const GET: APIRoute = async () => {
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...staticPages, ...capabilityPages, ...servicePages, ...solutionPages, ...industryPages, ...blogPages].join('')}
+${[...staticPages, ...capabilityPages, ...jobPages, ...servicePages, ...solutionPages, ...industryPages, ...blogPages].join('')}
 </urlset>`;
 
   return new Response(xml, {
